@@ -198,7 +198,10 @@ EOF
 )"
   fi
 
-  gh pr create --repo "$REPO" --base "$base" --head "$branch" --title "$title" --body "$body"
+  if ! gh pr create --repo "$REPO" --base "$base" --head "$branch" --title "$title" --body "$body"; then
+    # Repos can forbid GITHUB_TOKEN from creating PRs; the bump branch is already pushed.
+    echo "::warning::could not create PR for ${branch}; open it manually: https://github.com/${REPO}/compare/${base}...${branch}?expand=1"
+  fi
 }
 
 # --- main ---
